@@ -1,4 +1,4 @@
-# ClassScan 🎓
+# FaceTrack 🎓
 
 <div align="center">
 
@@ -19,7 +19,7 @@ Register students once. Mark attendance automatically. Export instantly.
 
 ## Overview
 
-ClassScan is a web-based attendance management system that uses face recognition to automatically identify students from classroom photos and generate attendance reports as downloadable CSV files.
+FaceTrack is a web-based attendance management system that uses face recognition to automatically identify students from classroom photos and generate attendance reports as downloadable CSV files.
 
 Faculty takes a few photos of the class from different angles, uploads them to the system, and within minutes a complete attendance sheet — with every student marked present or absent — is ready to download.
 
@@ -118,8 +118,8 @@ CSV downloaded automatically
 
 **1. Clone the repository**
 ```bash
-git clone https://github.com/yourusername/ClassScan.git
-cd ClassScan
+git clone https://github.com/yourusername/FaceTrack.git
+cd FaceTrack
 ```
 
 **2. Create virtual environment**
@@ -184,7 +184,7 @@ http://localhost:5000
 ## Project Structure
 
 ```
-ClassScan/
+FaceTrack/
 │
 ├── app.py                  ← Flask web application
 ├── register.py             ← Student registration logic
