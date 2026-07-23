@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Student</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0a0e1a;
+            color: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            background: #161d2e;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 550px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00d4ff, #7c3aed);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.3rem;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* ── FLASH MESSAGES ── */
+        .flash {
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .flash.success {
+            background: rgba(16,185,129,0.15);
+            border: 1px solid #10b981;
+            color: #10b981;
+        }
+
+        .flash.error {
+            background: rgba(239,68,68,0.15);
+            border: 1px solid #ef4444;
+            color: #ef4444;
+        }
+
+        /* ── FORM ── */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 0.4rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: #0a0e1a;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: #f1f5f9;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #00d4ff;
+        }
+
+        /* ── CAMERA SECTION ── */
+        .camera-section {
+            background: #0a0e1a;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .camera-label {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 0.8rem;
+        }
+
+        /* ── VIDEO FEED ── */
+        #video {
+            width: 100%;
+            border-radius: 8px;
+            display: none;
+            background: #000;
+        }
+
+        #canvas {
+            display: none;
+        }
+
+        /* ── PHOTO COUNTER ── */
+        .photo-counter {
+            text-align: center;
+            margin: 0.8rem 0;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        .photo-counter span {
+            color: #00d4ff;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* ── PHOTO PREVIEWS ── */
+        .previews {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+        }
+
+        .previews img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #10b981;
+        }
+
+        /* ── CAMERA BUTTONS ── */
+        .camera-buttons {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-camera {
+            flex: 1;
+            padding: 0.7rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: white;
+        }
+
+        .btn-open-camera {
+            background: linear-gradient(135deg, #00d4ff, #0066cc);
+        }
+
+        .btn-capture {
+            background: linear-gradient(135deg, #10b981, #065f46);
+            display: none;
+        }
+
+        .btn-clear-photos {
+            background: linear-gradient(135deg, #ef4444, #991b1b);
+            display: none;
+        }
+
+        /* ── OR DIVIDER ── */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.08);
+        }
+
+        /* ── FILE UPLOAD ── */
+        input[type="file"] {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: #0a0e1a;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: #f1f5f9;
+            font-size: 0.95rem;
+        }
+
+        .hint {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 0.3rem;
+        }
+
+        /* ── SUBMIT ── */
+        .btn-submit {
+            width: 100%;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, #00d4ff, #0066cc);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .back-link:hover {
+            color: #00d4ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- TITLE -->
+        <h1>📸 Register Student</h1>
+        <p class="subtitle">Take 5-10 selfies for best accuracy</p>
+
+        <!-- FLASH MESSAGES -->
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+            <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+
+        <!-- FORM -->
+        <form method="POST"
+              enctype="multipart/form-data"
+              id="registerForm">
+
+            <!-- NAME -->
+            <div class="form-group">
+                <label>Full Name</label>
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter student name"
+                    required
+                >
+            </div>
+
+            <!-- ROLL NUMBER -->
+            <div class="form-group">
+                <label>Roll Number</label>
+                <input
+                    type="text"
+                    name="roll_no"
+                    placeholder="Enter roll number"
+                    required
+                >
+            </div>
+
+            <!-- CAMERA SECTION -->
+            <div class="camera-section">
+                <p class="camera-label">📷 Take Selfies</p>
+
+                <!-- VIDEO FEED -->
+                <video id="video" autoplay playsinline></video>
+                <canvas id="canvas"></canvas>
+
+                <!-- PHOTO COUNTER -->
+                <div class="photo-counter">
+                    Photos taken: <span id="photoCount">0</span> / 10
+                </div>
+
+                <!-- PHOTO PREVIEWS -->
+                <div class="previews" id="previews"></div>
+
+                <!-- CAMERA BUTTONS -->
+                <div class="camera-buttons">
+                    <button type="button"
+                            class="btn-camera btn-open-camera"
+                            id="btnOpenCamera"
+                            onclick="openCamera()">
+                        📷 Open Camera
+                    </button>
+                    <button type="button"
+                            class="btn-camera btn-capture"
+                            id="btnCapture"
+                            onclick="capturePhoto()">
+                        📸 Take Photo
+                    </button>
+                    <button type="button"
+                            class="btn-camera btn-clear-photos"
+                            id="btnClear"
+                            onclick="clearPhotos()">
+                        🗑️ Clear Photos
+                    </button>
+                </div>
+            </div>
+
+            <!-- OR DIVIDER -->
+            <div class="divider">OR upload photos</div>
+
+            <!-- FILE UPLOAD -->
+            <div class="form-group">
+                <label>Upload Photos</label>
+                <input
+                    type="file"
+                    name="photos"
+                    id="fileInput"
+                    accept=".jpg,.jpeg,.png"
+                    multiple
+                >
+                <p class="hint">
+                    💡 Use camera above OR upload photos here
+                </p>
+            </div>
+
+            <!-- SUBMIT -->
+            <button type="submit"
+                    class="btn-submit"
+                    id="btnSubmit"
+                    onclick="handleSubmit(event)">
+                ✅ Register Student
+            </button>
+
+        </form>
+
+        <a href="/" class="back-link">← Back to Home</a>
+
+    </div>
+
+    <script>
+        // ─────────────────────────────────────────────
+        // CAMERA LOGIC
+        // ─────────────────────────────────────────────
+
+        let stream = null;
+        let capturedPhotos = [];  // stores captured photo blobs
+
+        // Open camera
+        async function openCamera() {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: 'user',
+                        width: { ideal: 1280 },   // ← add this
+                        height: { ideal: 720 },   // ← add this
+                        frameRate: { ideal: 30 }  // ← add this
+                    }
+                });
+
+                const video = document.getElementById('video');
+                video.srcObject = stream;
+                video.style.display = 'block';
+
+                // Show capture + clear buttons
+                document.getElementById('btnCapture').style.display = 'flex';
+                document.getElementById('btnClear').style.display = 'flex';
+                document.getElementById('btnOpenCamera').style.display = 'none';
+
+            } catch (err) {
+                alert('❌ Camera access denied! Please allow camera access.');
+            }
+        }
+
+        // Capture photo from video feed
+        function capturePhoto() {
+            if (capturedPhotos.length >= 10) {
+                alert('Maximum 10 photos reached!');
+                return;
+            }
+
+            const video  = document.getElementById('video');
+            const canvas = document.getElementById('canvas');
+
+            // Set canvas size to video size
+            canvas.width  = video.videoWidth;
+            canvas.height = video.videoHeight;
+
+            // Draw current video frame to canvas
+            canvas.getContext('2d').drawImage(video, 0, 0);
+
+            // Convert canvas to blob (image file)
+            canvas.toBlob(function(blob) {
+                capturedPhotos.push(blob);
+                updatePhotoCounter();
+                addPreview(blob);
+            }, 'image/jpeg', 1.0);
+        }
+
+        // Update photo counter display
+        function updatePhotoCounter() {
+            document.getElementById('photoCount').textContent =
+                capturedPhotos.length;
+        }
+
+        // Add preview thumbnail
+        function addPreview(blob) {
+            const img = document.createElement('img');
+            img.src   = URL.createObjectURL(blob);
+            document.getElementById('previews').appendChild(img);
+        }
+
+        // Clear all captured photos
+        function clearPhotos() {
+            capturedPhotos = [];
+            updatePhotoCounter();
+            document.getElementById('previews').innerHTML = '';
+        }
+
+        // ─────────────────────────────────────────────
+        // PREPARE SUBMIT
+        // Converts captured photos to files
+        // and adds them to the form
+        // ─────────────────────────────────────────────
+        // ─────────────────────────────────────────────
+        function prepareSubmit() {
+            if (capturedPhotos.length === 0) return;
+
+            const input    = document.getElementById('fileInput');
+            const transfer = new DataTransfer();
+
+            // Add existing uploaded files
+            for (let file of input.files) {
+                transfer.items.add(file);
+            }
+
+            // Add captured photos as files
+            capturedPhotos.forEach((blob, i) => {
+                const file = new File(
+                    [blob],
+                    `selfie_${i+1}.jpg`,
+                    { type: 'image/jpeg' }
+                );
+                transfer.items.add(file);
+            });
+
+            input.files = transfer.files;
+
+            // Stop camera
+            if (stream) {
+                stream.getTracks().forEach(t => t.stop());
+            }
+        }
+
+
+        function handleSubmit(event) {
+            event.preventDefault()  // stop form submitting immediately
+
+            const btn = document.getElementById('btnSubmit')
+            btn.disabled = true  // prevent double clicking!
+            btn.textContent = '⏳ Registering...'
+
+            prepareSubmit()
+
+            document.getElementById('registerForm').submit()  // submit once!
+        }
+    </script>
+
+</body>
+</html>

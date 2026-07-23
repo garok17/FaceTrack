@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance System</title>
+    <style>
+        /* ── RESET & BASE ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0a0e1a;
+            color: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ── CONTAINER ── */
+        .container {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* ── TITLE ── */
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00d4ff, #7c3aed);
+            -webkit-background-clip: text;
+            background-clip: text;  
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* ── STATS ── */
+        .stats {
+            background: #161d2e;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 1rem 2rem;
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+
+        .stats span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00d4ff;
+        }
+
+        /* ── BUTTONS ── */
+        .buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 180px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, #00d4ff, #0066cc);
+            color: white;
+        }
+
+        .btn-attendance {
+            background: linear-gradient(135deg, #7c3aed, #4f1d96);
+            color: white;
+        }
+
+        .btn-students {
+            background: linear-gradient(135deg, #10b981, #065f46);
+            color: white;
+        }
+
+        .btn-icon {
+            font-size: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- TITLE -->
+        <h1>🎓 Attendance System</h1>
+        <p>AI powered face recognition attendance</p>
+
+        <!-- STATS -->
+        <div class="stats">
+            📊 Total Registered Students:
+            <span>{{ total_students }}</span>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="buttons">
+
+            <a href="/register" class="btn btn-register">
+                <span class="btn-icon">📸</span>
+                Register Student
+            </a>
+
+            <a href="/attendance" class="btn btn-attendance">
+                <span class="btn-icon">✅</span>
+                Take Attendance
+            </a>
+
+            <a href="/students" class="btn btn-students">
+                <span class="btn-icon">👥</span>
+                View Students
+            </a>
+
+        </div>
+
+    </div>
+</body>
+</html>

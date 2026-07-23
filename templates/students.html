@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Students</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0a0e1a;
+            color: #f1f5f9;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #10b981, #00d4ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.3rem;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* ── STATS ── */
+        .stats {
+            background: #161d2e;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .stats span {
+            color: #10b981;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* ── TABLE ── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #161d2e;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #10b981, #065f46);
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(255,255,255,0.03);
+        }
+
+        /* ── EMPTY STATE ── */
+        .empty {
+            text-align: center;
+            padding: 3rem;
+            color: #64748b;
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* ── PHOTOS BADGE ── */
+        .badge {
+            background: rgba(16,185,129,0.15);
+            border: 1px solid #10b981;
+            color: #10b981;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+        }
+
+        /* ── BUTTONS ── */
+        .actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;  /* centers the whole group ✅ */
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: white;
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, #00d4ff, #0066cc);
+        }
+
+        .btn-home {
+            background: #1e293b;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* ── CLEAR DATABASE (RED) ── */
+        .btn-clear {
+            background: linear-gradient(135deg, #ef4444, #991b1b);
+            border: none;
+            cursor: pointer;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        /* ── CLEAR ATTENDANCE (ORANGE) ── */
+        .btn-clear-attendance {
+            background: linear-gradient(135deg, #f59e0b, #92400e);
+            border: none;
+            cursor: pointer;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .btn-clear:hover,
+        .btn-clear-attendance:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- TITLE -->
+        <h1>👥 Registered Students</h1>
+        <p class="subtitle">All students registered in the system</p>
+
+        <!-- STATS -->
+        <div class="stats">
+            Total Students: <span>{{ students|length }}</span>
+        </div>
+
+        <!-- FLASH MESSAGES -->
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+            <div style="
+                padding: 0.8rem 1rem;
+                border-radius: 8px;
+                margin-bottom: 1rem;
+                font-size: 0.9rem;
+                background: rgba(16,185,129,0.15);
+                border: 1px solid #10b981;
+                color: #10b981;
+            ">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        <!-- ACTION BUTTONS -->
+        <div class="actions">
+
+            <!-- REGISTER -->
+            <a href="/register" class="btn btn-register">
+                📸 Register New Student
+            </a>
+
+            <!-- HOME -->
+            <a href="/" class="btn btn-home">
+                ← Back to Home
+            </a>
+
+            <!-- CLEAR ATTENDANCE -->
+            <!-- ─────────────────────────────────────── -->
+            <!-- Deletes all attendance CSV files        -->
+            <!-- Does NOT touch student database ✅      -->
+            <!-- ─────────────────────────────────────── -->
+            <form method="POST" action="/clear-attendance"
+                  onsubmit="return confirm('⚠️ Are you sure? This will delete ALL attendance CSV files!')">
+                <button type="submit" class="btn-clear-attendance">
+                    🗑️ Clear Attendance
+                </button>
+            </form>
+
+            <!-- CLEAR DATABASE -->
+            <!-- ─────────────────────────────────────── -->
+            <!-- Confirmation popup prevents accidents   -->
+            <!-- Deletes students + uploaded photos      -->
+            <!-- Does NOT touch attendance CSVs ✅       -->
+            <!-- ─────────────────────────────────────── -->
+            <form method="POST" action="/clear"
+                  onsubmit="return confirm('⚠️ Are you sure? This will delete ALL students!')">
+                <button type="submit" class="btn-clear">
+                    🗑️ Clear Database
+                </button>
+            </form>
+
+            
+
+        </div>
+
+        <!-- STUDENTS TABLE -->
+        {% if students %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Photos Used</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ student.roll_no }}</td>
+                        <td>{{ student.name }}</td>
+                        <td>
+                            <span class="badge">
+                                {{ student.photos_used }} photos
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        {% else %}
+            <!-- EMPTY STATE -->
+            <div class="empty">
+                <div class="empty-icon">📭</div>
+                <p>No students registered yet!</p>
+                <br>
+                <a href="/register" class="btn btn-register">
+                    📸 Register First Student
+                </a>
+            </div>
+        {% endif %}
+
+    </div>
+</body>
+</html>

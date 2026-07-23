@@ -1,0 +1,8 @@
+attendance_env/
+__pycache__/
+*.pyc
+encodings/database.json
+static/uploads/
+dataset/
+attendance/
+.env
